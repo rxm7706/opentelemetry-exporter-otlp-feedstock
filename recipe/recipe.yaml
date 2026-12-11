@@ -1,16 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 schema_version: 1
 
 context:
-  name: opentelemetry-exporter-otlp
-  version: "1.45.1"
+  version: "1.46.1"
 
 package:
-  name: ${{ name|lower }}
+  name: opentelemetry-exporter-otlp
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/opentelemetry_exporter_otlp-${{ version }}.tar.gz
-  sha256: d0ac35592e77663a9fabf2740b4818c57196b1b764e0c8449d0d7bb2c7b2bc67
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-exporter-otlp/opentelemetry_exporter_otlp-${{ version }}.tar.gz
+  sha256: d05ed8e6872239c3d08d1dd9ba304b11aa78b367888fa304f97fdc8574deda85
 
 build:
   number: 0
@@ -20,28 +20,30 @@ build:
 requirements:
   host:
     - python ${{ python_min }}.*
-    - hatchling
     - pip
+    - hatchling
   run:
     - python >=${{ python_min }}
-    - opentelemetry-exporter-otlp-proto-grpc ${{ version }}.*
-    - opentelemetry-exporter-otlp-proto-http ${{ version }}.*
+    - opentelemetry-exporter-otlp-proto-grpc ==1.46.1
+    - opentelemetry-exporter-otlp-proto-http ==1.46.1
 
 tests:
   - python:
       imports:
-        - opentelemetry
-        - opentelemetry.exporter.otlp
+        - opentelemetry.exporter.otlp.version
       pip_check: true
-      python_version: 
-       - ${{ python_min }}.*
-       - '*'
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
-  summary: OpenTelemetry Collector Exporters
+  homepage: https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp
   license: Apache-2.0
   license_file: LICENSE
-  homepage: https://github.com/open-telemetry/opentelemetry-python/tree/main/exporter/opentelemetry-exporter-otlp
+  summary: OpenTelemetry Collector Exporters
+  description: |
+    OpenTelemetry Collector Exporters
+  repository: https://github.com/open-telemetry/opentelemetry-python
 
 extra:
   recipe-maintainers:
